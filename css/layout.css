@@ -1,0 +1,757 @@
+/* ==========================================================================
+   Layout & Responsive Grid (Phone 320+ · Tablet 768+ · Laptop 1024+ · PC 1440+)
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Subtle ambient purple radial glow behind page */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.ambient-orb--1 {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  inset-inline-start: -120px;
+  background: radial-gradient(circle, #8B2CF5 0%, transparent 70%);
+}
+
+.ambient-orb--2 {
+  width: 480px;
+  height: 480px;
+  top: 28%;
+  inset-inline-end: -180px;
+  background: radial-gradient(circle, #6D28D9 0%, transparent 70%);
+  opacity: 0.16;
+}
+
+.ambient-orb--3 {
+  width: 520px;
+  height: 520px;
+  bottom: 8%;
+  inset-inline-start: -160px;
+  background: radial-gradient(circle, #7C3AED 0%, transparent 70%);
+  opacity: 0.14;
+}
+
+main,
+.site-header,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Floating Apple Liquid Glass Header (iOS-style capsule)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 80;
+  padding: clamp(0.8rem, 1.8vw, 1.25rem) var(--gutter) 0;
+  pointer-events: none;
+}
+
+.site-header .header-inner {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  height: 62px;
+  margin-inline: auto;
+  padding-inline: 24px 10px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: hidden;
+
+  /* Refined smoked Apple glass */
+  background: rgba(20, 20, 26, 0.54);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 36px -14px rgba(0, 0, 0, 0.65);
+  transition:
+    max-width 420ms var(--ease-out),
+    height 420ms var(--ease-out),
+    padding-inline 420ms var(--ease-out),
+    background 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+/* Subtle top rim hairline */
+.header-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle pointer-reactive sheen */
+.header-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--hx, 50%) var(--hy, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out);
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-inner:hover::after {
+    opacity: 1;
+  }
+}
+
+.header-inner > * {
+  position: relative;
+  z-index: 3;
+}
+
+.site-header.is-scrolled .header-inner {
+  max-width: 1020px;
+  height: 56px;
+  padding-inline: 22px 8px;
+  background: rgba(15, 15, 20, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 44px -14px rgba(0, 0, 0, 0.78);
+}
+
+.brand-logo {
+  font-family: var(--font-logo);
+  font-size: clamp(1.18rem, 1.5vw, 1.42rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--grad-logo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-logo:hover {
+    opacity: 0.88;
+  }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.2rem, 0.6vw, 0.4rem);
+}
+
+.nav-links a {
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  font-weight: 600;
+  color: rgba(254, 254, 254, 0.78);
+  letter-spacing: 0.01em;
+  height: 36px;
+  padding-inline: 0.95rem;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+  border: 1px solid transparent;
+}
+
+.nav-links a.is-active {
+  color: #FEFEFE;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:not(.is-active):hover {
+    color: #FEFEFE;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+/* Exact concentric height matching .header-inner (62px -> 42px btn; scrolled 56px -> 40px btn) */
+.site-header .header-hire {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 1.25rem;
+  line-height: 1;
+  font-size: 0.86rem;
+  border-radius: var(--r-pill);
+}
+
+.site-header .lang-toggle,
+.site-header .hamburger-btn {
+  height: 40px;
+  min-height: 40px;
+}
+
+.site-header.is-scrolled .header-hire,
+.site-header.is-scrolled .lang-toggle,
+.site-header.is-scrolled .hamburger-btn {
+  height: 38px;
+  min-height: 38px;
+}
+
+.hamburger-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.06);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4.5px;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-light);
+  transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.hamburger-btn.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-btn.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   Hero Section (Figma 587:642 proportions)
+   ========================================================================== */
+
+.hero {
+  min-height: min(100svh, 960px);
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + clamp(1.75rem, 4vh, 3.25rem)) clamp(3rem, 6vh, 5rem);
+  overflow-x: clip;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
+}
+
+.hero-greeting {
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.025em;
+}
+
+.hero-name {
+  margin-top: 0.45rem;
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.hero-role {
+  margin-top: 0.9rem;
+  font-size: var(--text-hero);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow-wrap: break-word;
+}
+
+html[dir="rtl"] .hero-role {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.hero-role-sub {
+  margin-top: 0.65rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  color: var(--ink-muted);
+  max-width: 48ch;
+  line-height: 1.65;
+}
+
+.social-row {
+  margin-top: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.hero-cta-row {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+/* 3-Stat Bar (Matches Figma Frame 8) */
+.hero-stats {
+  margin-top: clamp(2.5rem, 4.8vh, 4rem);
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 1.35rem 1.5rem;
+  gap: 0;
+  max-width: 540px;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-inline: 1.25rem;
+  border-inline-end: 1px solid rgba(149, 149, 149, 0.35);
+}
+
+.stat-item:first-child {
+  padding-inline-start: 0.25rem;
+}
+
+.stat-item:last-child {
+  padding-inline-end: 0.25rem;
+  border-inline-end: none;
+}
+
+.stat-value {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  font-weight: 800;
+  color: var(--accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: clamp(0.8rem, 1.05vw, 1rem);
+  font-weight: 700;
+  color: var(--ink-light);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   Standard Centered Section Headings (Matches Figma)
+   ========================================================================== */
+
+.section {
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  scroll-margin-top: 84px;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.section-title {
+  font-size: var(--text-section);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .section-title {
+  letter-spacing: 0;
+}
+
+.section-sub {
+  margin-top: 0.95rem;
+  font-size: var(--text-sub);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+}
+
+/* ==========================================================================
+   Services — 3x2 Grid (Matches Figma Frame 23)
+   ========================================================================== */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+/* ==========================================================================
+   About Me + 5 Circular Skill Rings (Matches Figma Frame 82)
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.about-text {
+  font-size: clamp(0.98rem, 1.2vw, 1.15rem);
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.88;
+}
+
+.about-highlights {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-block: 0.5rem 0.75rem;
+}
+
+.about-chip {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.about-chip-k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.about-chip-v {
+  margin-top: 0.22rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.skills-rings-row {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+/* ==========================================================================
+   Portfolio — Filter Tabs + 3-Column Grid (Matches Figma Frame 81)
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+/* ==========================================================================
+   Contact Me — 2-Column Form (Matches Figma Frame 48)
+   ========================================================================== */
+
+.contact-form {
+  max-width: 1012px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.85rem;
+  align-items: start;
+}
+
+.form-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Footer (Matches Figma Frame 50)
+   ========================================================================== */
+
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(3rem, 5vw, 4.25rem) clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.footer-nav a {
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-nav a:hover {
+    color: var(--accent-bright);
+  }
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.75rem;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-contact-link:hover {
+    color: var(--ink);
+  }
+}
+
+.footer-divider {
+  width: 100%;
+  max-width: 640px;
+  height: 1px;
+  background: rgba(149, 149, 149, 0.28);
+}
+
+.footer-copy {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Laptop -> Tablet -> Phone)
+   ========================================================================== */
+
+/* Laptop (<= 1180px) */
+@media (max-width: 1180px) {
+  .skills-rings-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 720px;
+    margin-inline: auto;
+  }
+}
+
+/* Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .site-header .nav-links,
+  .site-header .header-hire {
+    display: none !important;
+  }
+
+  .site-header .hamburger-btn {
+    display: inline-flex !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-cta-row,
+  .social-row,
+  .hero-disciplines {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    margin-inline: auto;
+  }
+
+  .services-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-bio {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Phone (<= 640px) */
+@media (max-width: 640px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  .site-header .header-inner {
+    height: 54px;
+    padding-inline: 16px 7px;
+  }
+
+  .hero-stats {
+    padding: 1rem 0.65rem;
+  }
+
+  .stat-item {
+    padding-inline: 0.6rem;
+    align-items: center;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .services-grid,
+  .portfolio-grid,
+  .form-grid,
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-rings-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+}

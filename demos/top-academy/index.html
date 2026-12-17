@@ -1,0 +1,972 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>أكاديمية ومدينة توب الرياضية | Top Academy</title>
+  
+  <!-- Immediate Scroll Reset: Force page to always start from the top upon refresh -->
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    if (window.location.hash) {
+      history.replaceState(null, null, window.location.pathname + window.location.search);
+    }
+    window.addEventListener('beforeunload', function() {
+      window.scrollTo(0, 0);
+    });
+  </script>
+
+  <!-- Google Fonts: Cairo & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            latin: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              purple: '#6b21a8',
+              purpleLight: '#9333ea',
+              purpleDark: '#4c1d95',
+              gold: '#facc15',
+              goldDark: '#eab308',
+              dark: '#0f0a1a',
+              darkCard: '#171026'
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 10px rgba(250, 204, 21, 0.2)' },
+              '100%': { boxShadow: '0 0 30px rgba(250, 204, 21, 0.6)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Enhanced Styles & Mobile Adaptations -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-brand-dark text-gray-200 antialiased selection:bg-brand-gold selection:text-brand-dark overflow-x-hidden w-full max-w-full">
+
+  <!-- Background Blobs strictly contained within viewport bounds (Zero Overflow) -->
+  <div class="bg-blob-container">
+    <div class="bg-blob bg-brand-purple w-64 sm:w-96 h-64 sm:h-96 top-0 right-0"></div>
+    <div class="bg-blob bg-brand-gold w-56 sm:w-80 h-56 sm:h-80 bottom-0 left-0" style="animation-delay: -5s;"></div>
+    <div class="bg-blob bg-brand-purpleLight w-40 sm:w-60 h-40 sm:h-60 top-1/2 left-1/4 opacity-15" style="animation-delay: -2.5s;"></div>
+  </div>
+
+  <!-- Page Outer Wrapper strictly containing all layout elements -->
+  <div class="page-wrapper w-full max-w-full overflow-x-hidden relative min-h-screen">
+
+    <!-- Header / Navigation (Clean, Stationary, Zero AOS on Sticky Header) -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-xl border-b border-brand-purple/20 w-full">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        
+        <!-- Brand Logo & Title -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-brand-gold/60 p-0.5 bg-brand-dark shadow-lg shadow-brand-gold/20 group-hover:scale-105 transition-transform shrink-0">
+            <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Top Academy Logo" class="w-full h-full object-cover rounded-[10px]">
+          </div>
+          <div>
+            <span class="block text-base sm:text-lg font-black tracking-tight text-white group-hover:text-brand-gold transition-colors">توب أكاديمي</span>
+            <span class="block text-[10px] sm:text-[11px] font-semibold text-brand-purpleLight">المدينة الرياضية المتكاملة</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Hidden on Mobile) -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold text-gray-300">
+          <a href="#aboutSection" class="hover:text-brand-gold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-brand-gold hover:after:w-full after:transition-all">عن الأكاديمية</a>
+          <a href="#courtsSection" class="hover:text-brand-gold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-brand-gold hover:after:w-full after:transition-all">ملاعبنا المجهزة</a>
+          <a href="#locationSection" class="hover:text-brand-gold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-brand-gold hover:after:w-full after:transition-all">الموقع والمرافق</a>
+          <a href="#bookingWizardSection" class="hover:text-brand-gold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-brand-gold hover:after:w-full after:transition-all">حجز الملاعب</a>
+          <a href="#shamcashInfoSection" class="hover:text-brand-gold transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-brand-gold hover:after:w-full after:transition-all">شام كاش</a>
+        </nav>
+
+        <!-- Actions: Desktop Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Desktop CTA -->
+          <a href="#bookingWizardSection" class="hidden sm:flex px-5 sm:px-6 py-2 rounded-xl bg-gradient-to-r from-brand-purple to-brand-purpleLight hover:from-brand-purpleLight hover:to-brand-purple text-white font-bold text-xs shadow-lg shadow-brand-purple/30 transition-all hover:scale-105 items-center gap-2">
+            <span>احجز موعدك</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <!-- Mobile Hamburger Toggle Button (Adaptive for iPhone & Android) -->
+          <button type="button" onclick="toggleMobileNav()" aria-label="قائمة الموبايل" class="md:hidden p-2 rounded-xl bg-brand-darkCard border border-brand-purple/30 text-brand-gold hover:text-white transition-colors focus:outline-none">
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="closeMenuIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Mobile Slide-Over Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden fixed inset-0 z-50 bg-brand-dark/95 backdrop-blur-2xl transition-all duration-300 flex flex-col p-6 safe-pt safe-pb">
+      <div class="flex items-center justify-between pb-5 border-b border-brand-purple/20">
+        <div class="flex items-center gap-3">
+          <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Logo" class="w-9 h-9 rounded-xl object-cover border border-brand-gold/50 p-0.5">
+          <div>
+            <div class="font-black text-white text-sm">توب أكاديمي</div>
+            <div class="text-[10px] text-brand-purpleLight font-bold">المدينة الرياضية المتكاملة</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileNav()" class="p-2 rounded-xl bg-brand-darkCard border border-brand-purple/30 text-gray-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 py-6 flex flex-col justify-around text-base font-bold space-y-3">
+        <a href="#aboutSection" onclick="toggleMobileNav()" class="p-3.5 rounded-xl hover:bg-brand-purple/20 text-gray-200 hover:text-brand-gold transition-colors flex items-center justify-between">
+          <span>عن الأكاديمية</span>
+          <svg class="w-4 h-4 text-brand-gold rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#courtsSection" onclick="toggleMobileNav()" class="p-3.5 rounded-xl hover:bg-brand-purple/20 text-gray-200 hover:text-brand-gold transition-colors flex items-center justify-between">
+          <span>ملاعبنا المجهزة</span>
+          <svg class="w-4 h-4 text-brand-gold rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#locationSection" onclick="toggleMobileNav()" class="p-3.5 rounded-xl hover:bg-brand-purple/20 text-gray-200 hover:text-brand-gold transition-colors flex items-center justify-between">
+          <span>الموقع والمرافق</span>
+          <svg class="w-4 h-4 text-brand-gold rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#bookingWizardSection" onclick="toggleMobileNav()" class="p-3.5 rounded-xl text-brand-gold font-black transition-colors flex items-center justify-between bg-brand-gold/10 border border-brand-gold/30">
+          <span>محطة حجز الملاعب المباشر</span>
+          <svg class="w-4 h-4 text-brand-gold rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#shamcashInfoSection" onclick="toggleMobileNav()" class="p-3.5 rounded-xl hover:bg-brand-purple/20 text-gray-200 hover:text-brand-gold transition-colors flex items-center justify-between">
+          <span>بوابة شام كاش الإلكترونية</span>
+          <svg class="w-4 h-4 text-brand-gold rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-brand-purple/20 space-y-3">
+        <a href="#booking" target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+          <span>محادثة فورية مع الاستقبال</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Section with Motion Graphics -->
+    <section class="relative pt-12 sm:pt-24 pb-16 sm:pb-32 overflow-hidden border-b border-brand-purple/10">
+      <!-- Hero Background Image with Gradient Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img src="assets/img/hero-bg.jpg" onerror="this.src='https://i.ibb.co/6PZqX6Q/top-academy-bg.jpg'" alt="Top Academy Arena" class="w-full h-full object-cover object-center opacity-25 mix-blend-luminosity">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/95 to-brand-dark"></div>
+      </div>
+
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        
+        <!-- Floating Logo Badge with Motion -->
+        <div class="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-brand-darkCard/85 border border-brand-gold/30 backdrop-blur-md shadow-xl mb-5 sm:mb-8 animate-float" data-aos="fade-up">
+          <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Official Logo" class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-cover border border-brand-gold/50">
+          <span class="text-[11px] sm:text-xs font-bold text-gray-200">أكاديمية ومدينة توب الرياضية - دمشق</span>
+          <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+        </div>
+
+        <!-- Responsive Main Headline -->
+        <h1 class="text-3xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto mb-4 sm:mb-8" data-aos="fade-up" data-aos-delay="100">
+          بيئتك الرياضية المتكاملة مع <br>
+          <span class="text-gradient-gold text-4xl sm:text-7xl md:text-8xl">توب أكاديمي</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-xs sm:text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-12 leading-relaxed font-normal px-1" data-aos="fade-up" data-aos-delay="200">
+          ملاعب كرة قدم معشبة ومجهزة، ملاعب كرة سلة وبادل بأرضيات حجرية وشباك محيطية، أنشطة وتدريبات مع مدربين معتمدين، دوريات منتظمة، قاعة بانجي نسائية، وحضانة أطفال رياضية.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-20 max-w-sm sm:max-w-none mx-auto" data-aos="fade-up" data-aos-delay="300">
+          <a href="#bookingWizardSection" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark font-black text-sm sm:text-base shadow-xl shadow-brand-gold/20 hover:shadow-brand-gold/40 hover:scale-105 transition-all flex items-center justify-center gap-2.5">
+            <span>حجز ملعب فوري</span>
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="#aboutSection" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl glass-panel text-gray-200 hover:text-white hover:border-brand-purple font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+            <span>استعراض الخدمات</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <!-- Quick Feature Counters with Motion Hover -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto pt-6 sm:pt-10 border-t border-brand-purple/20" data-aos="fade-up" data-aos-delay="400">
+          <div class="p-3 sm:p-5 rounded-2xl glass-panel text-center hover:-translate-y-1 transition-transform">
+            <div class="text-2xl sm:text-3xl font-black text-brand-gold font-latin">4</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 mt-1 font-bold">ملاعب مجهزة بالكامل</div>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl glass-panel text-center hover:-translate-y-1 transition-transform">
+            <div class="text-2xl sm:text-3xl font-black text-brand-purpleLight font-latin">21+</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 mt-1 font-bold">خطة اشتراك وباقة</div>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl glass-panel text-center hover:-translate-y-1 transition-transform">
+            <div class="text-2xl sm:text-3xl font-black text-white font-latin">100%</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 mt-1 font-bold">مزامنة حية مع النظام</div>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl glass-panel text-center hover:-translate-y-1 transition-transform">
+            <div class="text-2xl sm:text-3xl font-black text-brand-gold font-latin">VIP</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 mt-1 font-bold">قاعة بانجي وحضانة</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About & Services Section -->
+    <section id="aboutSection" class="py-14 sm:py-24 relative bg-brand-dark/50 border-b border-brand-purple/10">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-20" data-aos="fade-up">
+          <span class="text-xs font-black uppercase tracking-wider text-brand-gold bg-brand-gold/10 px-4 py-1.5 rounded-full border border-brand-gold/20">
+            نبذة تعريفية
+          </span>
+          <h2 class="text-2xl sm:text-5xl font-black text-white mt-4 sm:mt-6 mb-3 sm:mb-6">
+            مدينة وأكاديمية <span class="text-gradient-purple">توب الرياضية</span>
+          </h2>
+          <p class="text-gray-400 text-xs sm:text-base leading-relaxed px-1">
+            المجمع الرياضي الشامل الأول من نوعه في دمشق، حيث نجمع بين التدريب الرياضي التخصصي، حجوزات الملاعب، الباقات النسائية، وحضانة الأطفال في بيئة متكاملة تدار بأحدث المعايير.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
+          
+          <!-- Card 1: Sports Academies -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 hover:border-brand-gold/50 hover:shadow-brand-gold/10 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-purple/20 border border-brand-purple/30 text-brand-purpleLight flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">أكاديميات التدريب التخصصي</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                برامج تدريبية معتمدة بإشراف مدربين وكباتن محترفين: كرة القدم، كرة السلة، البادل، كيك بوكسينغ، ورقص شرقي.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-purple/20 text-xs text-brand-gold font-bold flex items-center justify-between">
+              <span>مدربون مرخصون دولياً</span>
+              <span>كافة الفئات العمرية</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Subscription Plans & Golden VIP -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-brand-gold/30 bg-gradient-to-b from-brand-gold/5 to-transparent hover:border-brand-gold/60 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-gold/20 border border-brand-gold/30 text-brand-gold flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">الباقات والاشتراكات الحصرية</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                باقات مرنة (شهرية، ربع سنوية)، باقات 12 و 24 جلسة خاصة، إضافة إلى <strong class="text-brand-gold">الباقة الذهبية الشاملة (All-Access VIP)</strong>.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-gold/20 text-xs text-brand-gold font-bold flex items-center justify-between">
+              <span>بطاقة باركود ذكية</span>
+              <span>باقة VIP الذهبية</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Women's Bungee -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 hover:border-brand-purpleLight/50 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="300">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-pink-500/20 border border-pink-500/30 text-pink-400 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">قاعة البانجي النسائية</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                قاعة مخصصة للسيدات بأحدث حبال البانجي المطاطية الهوائية، لتمارين حرق الدهون وزيادة المرونة في بيئة تمتاز بالخصوصية التامة.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-purple/20 text-xs text-pink-400 font-bold flex items-center justify-between">
+              <span>خصوصية نسائية تامة</span>
+              <span>مدربات معتمدات</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Kids Nursery -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 hover:border-brand-gold/50 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">حضانة الأطفال الرياضية</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                خدمة حضانة ورعاية متخصصة مجهزة بالألعاب الحركية وأرضيات الحماية، لتمكين الأمهات والآباء من ممارسة تمارينهم بكل طمأنينة.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-purple/20 text-xs text-teal-400 font-bold flex items-center justify-between">
+              <span>إشراف تربوي</span>
+              <span>أنشطة هادفة</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Sports Buffet -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 hover:border-brand-gold/50 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-purple/20 border border-brand-purple/30 text-brand-purpleLight flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9V9a2 2 0 00-2-2H8a2 2 0 00-2 2v3h12z"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">البوفيه الرياضي</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                أكثر من 190 صنفاً رياضياً وغذائياً: مشروبات طاقة، مياه معدنية، مكملات وبروتينات، وسناكات صحية لتزويد اللاعبين بالطاقة.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-purple/20 text-xs text-brand-gold font-bold flex items-center justify-between">
+              <span>مشروبات طاقة وبروتين</span>
+              <span>سداد كاش أو شام كاش</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Tournaments & Leagues -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-8 hover:border-brand-gold/50 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="300">
+            <div>
+              <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-purple/20 border border-brand-purple/30 text-brand-purpleLight flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white mb-2">تنظيم البطولات والدوريات</h3>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                إمكانية حجز الملاعب لإقامة دوريات وبطولات الشركات والمدارس، مع توفير طواقم التحكيم، التصوير، والجوائز التكريمية.
+              </p>
+            </div>
+            <div class="pt-3.5 border-t border-brand-purple/20 text-xs text-brand-gold font-bold flex items-center justify-between">
+              <span>تنظيم دوريات رسمية</span>
+              <span>تجهيزات متكاملة</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Courts Showcase Section -->
+    <section id="courtsSection" class="py-14 sm:py-24 relative bg-brand-dark/40 border-b border-brand-purple/10">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16" data-aos="fade-up">
+          <span class="text-xs font-black uppercase tracking-wider text-brand-gold bg-brand-gold/10 px-4 py-1.5 rounded-full border border-brand-gold/20">
+            مواصفات وتجهيزات
+          </span>
+          <h2 class="text-2xl sm:text-5xl font-black text-white mt-4 sm:mt-6 mb-3 sm:mb-4">
+            ملاعبنا الرياضية المجهزة
+          </h2>
+          <p class="text-gray-400 text-xs sm:text-base px-2">
+            ملاعب مدعمة بأفضل التجهيزات، وأنشطة وتدريبات بإشراف مدربين معتمدين ودوريات منتظمة مع غرف تبديل وإنارة ليلية.
+          </p>
+        </div>
+
+        <!-- Courts dynamic grid rendered via app.js -->
+        <div id="courtsShowcaseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Location & Facility Details Section -->
+    <section id="locationSection" class="py-14 sm:py-24 relative border-b border-brand-purple/10">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+          
+          <!-- Details Column -->
+          <div class="lg:col-span-6 space-y-6 sm:space-y-8" data-aos="fade-up">
+            <div>
+              <span class="text-xs font-black uppercase tracking-wider text-brand-gold bg-brand-gold/10 px-3 py-1 rounded-full border border-brand-gold/20">
+                موقع المنشأة
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-black text-white mt-3 sm:mt-4 mb-3 sm:mb-4">
+                موقع استراتيجي ومجمع متكامل
+              </h2>
+              <p class="text-gray-400 text-xs sm:text-base leading-relaxed">
+                تقع أكاديمية ومدينة توب الرياضية في موقع حيوي يسهل الوصول إليه في دمشق (نسخة عرض تجريبية) (مدينة الملاعب)، مع مساحات واسعة لمواقف السيارات وأعلى درجات الأمان والنظافة.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-start gap-3.5 hover:-translate-y-1 transition-transform">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-brand-purple/20 text-brand-purpleLight shrink-0">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-white mb-0.5">مواعيد العمل</div>
+                  <div class="text-[11px] sm:text-xs text-gray-400">08:00 صباحاً حتى 02:00 بعد منتصف الليل</div>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-start gap-3.5 hover:-translate-y-1 transition-transform">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-brand-purple/20 text-brand-purpleLight shrink-0">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-white mb-0.5">مواقف سيارات</div>
+                  <div class="text-[11px] sm:text-xs text-gray-400">واسعة ومجانية ومحروسة</div>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-start gap-3.5 hover:-translate-y-1 transition-transform">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-brand-purple/20 text-brand-purpleLight shrink-0">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9V9a2 2 0 00-2-2H8a2 2 0 00-2 2v3h12z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-white mb-0.5">بوفيه رياضي</div>
+                  <div class="text-[11px] sm:text-xs text-gray-400">أكثر من 190 صنف طاقة وسناك</div>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-start gap-3.5 hover:-translate-y-1 transition-transform">
+                <div class="p-2.5 sm:p-3 rounded-xl bg-brand-purple/20 text-brand-purpleLight shrink-0">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-white mb-0.5">غرف تبديل وخزائن</div>
+                  <div class="text-[11px] sm:text-xs text-gray-400">مياه ساخنة وخزائن أمانات</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-brand-purpleDark/40 border border-brand-purpleLight/30 flex items-center justify-between">
+              <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-ping"></div>
+                <span class="text-xs sm:text-sm font-bold text-brand-gold">خدمة استقبال ومساعدة فورية</span>
+              </div>
+              <a href="#booking" target="_blank" class="text-xs font-bold text-brand-dark px-3.5 py-2 rounded-lg bg-brand-gold hover:bg-brand-goldDark transition-colors">
+                تواصل معنا
+              </a>
+            </div>
+          </div>
+
+          <!-- Map & Facility Visual -->
+          <div class="lg:col-span-6" data-aos="fade-up">
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden border border-brand-purple/30 shadow-2xl group">
+              <div class="flex items-center justify-between mb-3.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-xs sm:text-sm font-bold text-white">موقع المجمع على الخريطة</span>
+                </div>
+                <span class="text-[11px] text-gray-400">دمشق، سوريا (نسخة عرض)</span>
+              </div>
+
+              <div class="w-full h-64 sm:h-80 rounded-2xl bg-brand-darkCard border border-brand-purple/20 relative overflow-hidden flex flex-col items-center justify-center p-4 text-center">
+                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#9333ea 1px, transparent 1px); background-size: 24px 24px;"></div>
+                
+                <div class="relative z-10 space-y-3">
+                  <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-brand-gold p-1 bg-brand-dark mx-auto shadow-xl shadow-brand-gold/30 group-hover:scale-105 transition-transform duration-500">
+                    <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Logo" class="w-full h-full object-cover rounded-[10px] sm:rounded-[12px]">
+                  </div>
+                  <h4 class="text-base sm:text-xl font-black text-white">أكاديمية ومدينة توب الرياضية</h4>
+                  <p class="text-[11px] sm:text-xs text-gray-400 max-w-sm mx-auto">دمشق، سوريا (نسخة عرض). موقع استراتيجي ومداخل رحبة مع مواقف سيارات واسعة.</p>
+                  <div class="pt-1">
+                    <a href="#courts" target="_blank" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-brand-purple hover:bg-brand-purpleLight text-white text-xs font-bold transition-all hover:scale-105 shadow-lg shadow-brand-purple/30">
+                      <span>فتح في خرائط Google</span>
+                      <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                  </div>
+                </div>
+                <div class="absolute bottom-2.5 right-3 text-[10px] text-brand-gold/70 font-bold">دمشق - دمشق | مدينة الملاعب</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Wizard Section -->
+    <section id="bookingWizardSection" class="py-14 sm:py-24 bg-brand-dark/60 relative border-b border-brand-purple/10">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12" data-aos="fade-up">
+          <span class="text-xs font-black uppercase tracking-wider text-brand-gold bg-brand-gold/10 px-4 py-1.5 rounded-full border border-brand-gold/20">
+            محطة الحجز المباشر
+          </span>
+          <h2 class="text-2xl sm:text-5xl font-black text-white mt-4 sm:mt-6 mb-3 sm:mb-4">
+            اختر موعدك وتأكد من توفره
+          </h2>
+          <p class="text-gray-400 text-xs sm:text-base mb-5 px-2">
+            يتم جلب الحجوزات الشاغرة والمحجوزة مباشرة من قاعدة بيانات النظام المربوطة بالسيرفر.
+          </p>
+
+          <!-- Live Sync Status Badge -->
+          <div class="inline-flex items-center justify-center">
+            <div id="dbSyncStatusBadge" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-brand-darkCard border border-brand-gold/30 shadow-lg animate-glow">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+              <span class="text-brand-gold font-bold text-[11px] sm:text-xs">متزامن لحظياً مع قاعدة البيانات (تحديث كل دقيقتين)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          
+          <!-- Booking Steps Interactive Column -->
+          <div class="lg:col-span-8 space-y-5 sm:space-y-8">
+            
+            <!-- Step 1: Court Selector -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-8 border border-brand-purple/20" data-aos="fade-up" data-aos-delay="100">
+              <div class="flex items-center gap-3 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-brand-purple/20">
+                <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center font-black text-sm sm:text-lg shadow-inner shrink-0">1</span>
+                <div>
+                  <h3 class="text-base sm:text-xl font-bold text-white">اختر الملعب</h3>
+                  <span class="text-[11px] sm:text-xs text-gray-400">حدد الملعب الذي ترغب في حجزه</span>
+                </div>
+              </div>
+              <div id="courtSelectorOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <!-- JS Rendered via app.js -->
+              </div>
+            </div>
+
+            <!-- Step 2: Date Selector -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-8 border border-brand-purple/20" data-aos="fade-up" data-aos-delay="200">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-brand-purple/20">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center font-black text-sm sm:text-lg shadow-inner shrink-0">2</span>
+                  <div>
+                    <h3 class="text-base sm:text-xl font-bold text-white">اختر التاريخ</h3>
+                    <span class="text-[11px] sm:text-xs text-gray-400">اختر من الأيام التالية أو حدد تاريخاً مخصصاً</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                  <input type="date" id="customDatePicker" class="bg-brand-darkCard text-white text-xs px-3 py-2 rounded-xl border border-brand-purple/30 focus:outline-none focus:border-brand-gold transition-colors">
+                </div>
+              </div>
+              <!-- Swipeable Carousel on Mobile with Momentum & Scroll Snap -->
+              <div id="calendarDaysContainer" class="flex gap-2.5 sm:gap-3 overflow-x-auto pb-4 pt-1 no-scrollbar w-full max-w-full">
+                <!-- JS Rendered via app.js -->
+              </div>
+            </div>
+
+            <!-- Step 3: Available Hours Grid -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-8 border border-brand-purple/20" data-aos="fade-up" data-aos-delay="300">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-brand-purple/20">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center font-black text-sm sm:text-lg shadow-inner shrink-0">3</span>
+                  <div>
+                    <h3 class="text-base sm:text-xl font-bold text-white">اختر الساعة المتاحة</h3>
+                    <span class="text-[11px] sm:text-xs text-gray-400">يمكنك اختيار أكثر من ساعة للحجز المتتالي</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-bold">
+                  <div class="flex items-center gap-1.5 text-gray-400">
+                    <span class="w-3 h-3 rounded bg-brand-darkCard border border-brand-purple/30"></span> متاح
+                  </div>
+                  <div class="flex items-center gap-1.5 text-brand-gold">
+                    <span class="w-3 h-3 rounded bg-brand-gold shadow-[0_0_10px_rgba(250,204,21,0.5)]"></span> محدد
+                  </div>
+                  <div class="flex items-center gap-1.5 text-red-400">
+                    <span class="w-3 h-3 rounded bg-brand-darkCard border border-red-500/40 line-through opacity-50"></span> محجوز
+                  </div>
+                  <div class="flex items-center gap-1.5 text-gray-500">
+                    <span class="w-3 h-3 rounded bg-gray-900 border border-gray-700 opacity-40"></span> مضى / منتهي
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notice Bar for Remaining Hours of Current Day -->
+              <div id="slotsStatusNotice" class="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-brand-darkCard/70 border border-brand-purple/20 text-xs">
+                <!-- Dynamically rendered via app.js -->
+              </div>
+
+              <!-- Responsive 3-col on phones, 4-col on tablet/desktop -->
+              <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3 w-full">
+                <!-- JS Rendered via app.js with live database sync -->
+              </div>
+            </div>
+
+            <!-- Step 4: Customer Details -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-8 border border-brand-purple/20" data-aos="fade-up" data-aos-delay="400">
+              <div class="flex items-center gap-3 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-brand-purple/20">
+                <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center font-black text-sm sm:text-lg shadow-inner shrink-0">4</span>
+                <div>
+                  <h3 class="text-base sm:text-xl font-bold text-white">بيانات صاحب الحجز</h3>
+                  <span class="text-[11px] sm:text-xs text-gray-400">ستُسجل بياناتك لإصدار وصل الحجز وإرسالها للواتساب</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 mb-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-gray-300 mb-1.5">الاسم الكامل *</label>
+                  <input type="text" id="customerNameInput" placeholder="أحمد الإبراهيم" class="w-full bg-brand-darkCard/80 text-white text-sm px-4 py-3 rounded-xl border border-brand-purple/30 focus:outline-none focus:border-brand-gold transition-colors">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-300 mb-1.5">رقم هاتف الواتساب *</label>
+                  <input type="tel" id="customerPhoneInput" placeholder="0000-000-000 (DEMO)" class="w-full bg-brand-darkCard/80 text-white text-sm px-4 py-3 rounded-xl border border-brand-purple/30 focus:outline-none focus:border-brand-gold transition-colors font-latin text-left dir-ltr">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                <input type="text" id="customerNotesInput" placeholder="مثال: بحاجة إلى كرات إضافية، تنظيم مباراة ودية..." class="w-full bg-brand-darkCard/80 text-white text-sm px-4 py-3 rounded-xl border border-brand-purple/30 focus:outline-none focus:border-brand-gold transition-colors">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sticky Summary Sidebar (Desktop) -->
+          <div class="lg:col-span-4">
+            <div class="sticky top-28 space-y-6" data-aos="fade-up">
+              
+              <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-brand-gold/30 relative overflow-hidden shadow-[0_0_40px_rgba(250,204,21,0.05)]">
+                <div class="absolute -top-20 -right-20 w-40 h-40 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between pb-3.5 border-b border-brand-purple/20 mb-4 sm:mb-5">
+                  <h3 class="text-base sm:text-xl font-black text-white">ملخص الحجز</h3>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-lg bg-brand-gold/10 text-brand-gold border border-brand-gold/30">تأكيد فوري</span>
+                </div>
+
+                <div class="space-y-3.5 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between pb-2 border-b border-brand-purple/10">
+                    <span class="text-gray-400 font-bold">الملعب:</span>
+                    <span id="summaryCourtName" class="font-bold text-white text-right">-</span>
+                  </div>
+                  <div class="flex items-center justify-between pb-2 border-b border-brand-purple/10">
+                    <span class="text-gray-400 font-bold">التاريخ:</span>
+                    <span id="summaryDate" class="font-bold text-white text-right">-</span>
+                  </div>
+                  <div class="flex items-center justify-between pb-2 border-b border-brand-purple/10">
+                    <span class="text-gray-400 font-bold">المدة:</span>
+                    <span id="summaryHoursCount" class="font-bold text-brand-gold bg-brand-gold/10 px-2 py-0.5 rounded">0 ساعة</span>
+                  </div>
+                  <div class="pb-2 border-b border-brand-purple/10">
+                    <span class="text-gray-400 font-bold block mb-1.5">المواعيد المختارة:</span>
+                    <div id="summarySlotsList" class="flex flex-wrap gap-1.5">
+                      <span class="text-gray-500 text-xs italic">يرجى اختيار ساعة من الجدول</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-1">
+                    <div class="flex items-baseline justify-between mb-1">
+                      <span class="text-xs sm:text-sm font-bold text-gray-300">المبلغ الإجمالي:</span>
+                      <span id="summaryTotalPrice" class="text-2xl sm:text-3xl font-black text-brand-gold font-latin">0 <span class="text-xs sm:text-sm font-sans">ل.س</span></span>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] text-gray-500 block">شامل الإضاءة الليلية والكرات والتجهيزات</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-brand-purple/20">
+                  <button type="button" id="proceedToPaymentBtn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-purple to-brand-purpleLight hover:from-brand-purpleLight hover:to-brand-purple text-white font-black text-xs sm:text-sm shadow-xl shadow-brand-purple/30 transition-all flex items-center justify-center gap-2 opacity-50 cursor-not-allowed">
+                    <span>متابعة الدفع وتأكيد الحجز</span>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </button>
+                </div>
+
+                <div class="mt-3.5 flex items-center justify-center gap-1.5 text-[11px] text-gray-400">
+                  <svg class="w-4 h-4 text-brand-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  <span>دفع آمن عبر شام كاش أو نقداً بالاستقبال</span>
+                </div>
+
+              </div>
+
+              <div class="p-5 rounded-3xl glass-panel text-center border border-brand-purple/20 hidden sm:block">
+                <div class="text-sm font-bold text-white mb-1.5">تحتاج لمساعدة أو حجز خاص؟</div>
+                <p class="text-xs text-gray-400 mb-3">تواصل المباشر مع موظف الاستقبال لتنظيم دوريات أو مباريات الشركات.</p>
+                <a href="#booking" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold hover:text-white transition-colors">
+                  <span>محادثة فورية مع الاستقبال</span>
+                  <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ShamCash Electronic Payment Section -->
+    <section id="shamcashInfoSection" class="py-14 sm:py-20 relative">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-5 sm:p-12 border border-brand-purple/30 relative overflow-hidden" data-aos="fade-up">
+          
+          <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold/5 rounded-full blur-3xl"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
+            
+            <div class="lg:col-span-8 space-y-3.5 sm:space-y-5 text-right">
+              <span class="text-xs font-black uppercase tracking-wider text-brand-gold bg-brand-gold/10 px-3.5 py-1 rounded-full border border-brand-gold/20">
+                بوابة الدفع الإلكتروني
+              </span>
+              <h3 class="text-xl sm:text-4xl font-black text-white leading-tight">
+                ادفع حجزك بسهولة عبر <span class="text-gradient-gold">شام كاش</span>
+              </h3>
+              <p class="text-gray-400 text-xs sm:text-base leading-relaxed">
+                لتسهيل إجراءات الحجز دون الحاجة لزيارة المنشأة، يمكنك تحويل قيمة الحجز فورياً عبر تطبيق شام كاش باستخدام رمز الاستجابة السريعة (QR Code) أو رقم الحساب الرسمي، ثم إرسال لقطة الشاشة عبر الواتساب لتثبيت الحجز فورياً.
+              </p>
+              <div class="flex flex-wrap gap-3.5 pt-1">
+                <div class="flex items-center gap-1.5 text-xs font-bold text-gray-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+                  <span>تأكيد فوري للطلب</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold text-gray-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+                  <span>إشعار رسمي بالقبض</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold text-gray-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+                  <span>دفع نقدي متاح عند الحضور</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 text-center">
+              <div class="w-full sm:w-auto p-5 sm:p-8 rounded-3xl bg-brand-darkCard border border-brand-gold/30 inline-block shadow-2xl shadow-brand-gold/10 hover:scale-105 transition-transform duration-300">
+                <div class="text-xs font-bold text-gray-400 mb-2">رقم حساب شام كاش المعتمد:</div>
+                <div class="text-2xl sm:text-3xl font-black text-brand-gold font-latin tracking-wider mb-3.5">0955 112 233</div>
+                <button type="button" onclick="copyShamCashNumber()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-purple/20 hover:bg-brand-purple/40 text-brand-purpleLight hover:text-white border border-brand-purple/30 transition-all flex items-center justify-center gap-2 mx-auto font-bold text-xs sm:text-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>نسخ الرقم</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-brand-purple/20 py-10 sm:py-12 text-center text-xs text-gray-500 safe-pb w-full">
+      <div class="w-full max-w-7xl mx-auto px-4 space-y-4">
+        <div class="flex items-center justify-center gap-2.5 text-white font-black text-base sm:text-lg">
+          <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover border border-brand-gold/50 p-0.5">
+          <span>أكاديمية ومدينة توب الرياضية</span>
+        </div>
+        <p class="max-w-md mx-auto text-gray-400 text-xs">دمشق - المجمع الرياضي المتكامل لحجوزات الملاعب، البطولات، والأنشطة الرياضية الرسمية.</p>
+        <div class="text-gray-600 font-latin pt-4 border-t border-brand-purple/10">
+          &copy; 2026 Top Academy Sports System. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End of .page-wrapper -->
+
+  <!-- Mobile Floating Sticky Action Bar (Intelligent Mobile UX for iPhone/Android) -->
+  <div id="mobileStickyActionBar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-darkCard/95 backdrop-blur-2xl border-t border-brand-gold/30 p-3 sm:p-4 shadow-2xl safe-pb hidden-bar w-full">
+    <div class="w-full max-w-md mx-auto flex items-center justify-between gap-3">
+      <div class="text-right">
+        <div id="mobileBarCourt" class="text-[11px] font-bold text-gray-300 truncate max-w-[150px]">-</div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="mobileBarTotal" class="text-lg font-black text-brand-gold font-latin">0 ل.س</span>
+          <span id="mobileBarHours" class="text-[10px] text-gray-400 font-bold">(0 ساعة)</span>
+        </div>
+      </div>
+      <button type="button" onclick="openCheckoutModal()" class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark font-black text-xs shadow-lg shadow-brand-gold/30 transition-transform active:scale-95 flex items-center gap-1.5 shrink-0">
+        <span>متابعة الدفع</span>
+        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout & Payment Modal (Optimized for Mobile Touch) -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-dark/90 backdrop-blur-md">
+    <div class="glass-panel rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto border border-brand-gold/40 shadow-2xl relative safe-pb">
+      
+      <button type="button" onclick="closeCheckoutModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white p-2 rounded-xl bg-brand-darkCard border border-brand-purple/30 hover:border-brand-gold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center mb-5 sm:mb-8 pt-2 sm:pt-0">
+        <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-brand-purple/20 text-brand-purpleLight border border-brand-purple/30 font-latin">
+          REF: <span id="modalBookingRef">TOP-000000</span>
+        </span>
+        <h3 class="text-lg sm:text-2xl font-black text-white mt-3">تأكيد الحجز والدفع</h3>
+        <p class="text-xs text-gray-400 mt-1">اختر طريقة السداد وأرسل الطلب فورياً عبر الواتساب</p>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-brand-darkCard border border-brand-purple/20 mb-5 space-y-2 text-xs sm:text-sm">
+        <div class="flex justify-between">
+          <span class="text-gray-400">العميل:</span>
+          <span id="modalClientName" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">الملعب:</span>
+          <span id="modalCourtName" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">الموعد:</span>
+          <span id="modalDate" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-400">الساعات:</span>
+          <span id="modalHours" class="font-bold text-brand-gold font-latin">-</span>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-brand-purple/20 font-bold text-sm sm:text-base">
+          <span class="text-gray-300">المبلغ الإجمالي:</span>
+          <span id="modalPaymentTotal" class="text-brand-gold font-latin font-black">0 ل.س</span>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 mb-5">
+        <label class="block text-xs font-bold text-gray-300">طريقة الدفع:</label>
+        
+        <div class="grid grid-cols-2 gap-3">
+          <label class="p-3 sm:p-4 rounded-xl border border-brand-gold bg-brand-gold/5 flex items-center gap-2 cursor-pointer transition-colors hover:bg-brand-gold/10">
+            <input type="radio" name="paymentType" id="payShamCashRadio" value="SHAMCASH" checked class="text-brand-gold focus:ring-brand-gold bg-brand-darkCard border-brand-purple/30">
+            <div>
+              <div class="text-xs font-bold text-white">شام كاش</div>
+              <div class="text-[10px] text-brand-gold">تحويل فوري عبر QR</div>
+            </div>
+          </label>
+
+          <label class="p-3 sm:p-4 rounded-xl border border-brand-purple/30 bg-brand-darkCard flex items-center gap-2 cursor-pointer transition-colors hover:border-brand-gold">
+            <input type="radio" name="paymentType" id="payCashRadio" value="CASH" class="text-brand-gold focus:ring-brand-gold bg-brand-darkCard border-brand-purple/30">
+            <div>
+              <div class="text-xs font-bold text-white">دفع نقدي</div>
+              <div class="text-[10px] text-gray-400">عند الحضور بالاستقبال</div>
+            </div>
+          </label>
+        </div>
+
+        <div id="shamCashPaymentDetailsBox" class="p-4 sm:p-5 rounded-2xl bg-brand-dark border border-brand-gold/20 text-center space-y-3">
+          <div class="text-xs font-bold text-brand-gold">امسح رمز الاستجابة السريعة (QR) بتطبيق شام كاش:</div>
+          
+          <div id="shamCashQrBox" class="flex justify-center p-2 bg-white rounded-xl w-28 h-28 sm:w-36 sm:h-36 mx-auto shadow-lg">
+            <!-- QR SVG rendered dynamically -->
+          </div>
+
+          <div class="p-2.5 sm:p-3 bg-brand-darkCard rounded-xl border border-brand-purple/20 flex items-center justify-between">
+            <div class="text-right">
+              <span class="text-[10px] text-gray-400 block">رقم الحساب المعتمد:</span>
+              <span class="font-latin text-xs sm:text-sm font-bold text-white">0000-000-000 (DEMO)</span>
+            </div>
+            <button type="button" onclick="copyShamCashNumber()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-purple hover:bg-brand-purpleLight text-white transition-colors">
+              نسخ
+            </button>
+          </div>
+
+          <div class="p-2 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-[10px] sm:text-[11px] text-brand-gold leading-relaxed text-right">
+            <strong>تنبيه:</strong> عند النقر على زر الواتساب بالأسفل، يرجى إرفاق صورة لقطة الشاشة لعملية التحويل لتأكيد الحجز في المنظومة.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="space-y-3">
+        <button type="button" onclick="confirmAndSendToWhatsApp()" class="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-sm sm:text-base shadow-xl shadow-[#25D366]/20 transition-all flex items-center justify-center gap-2.5 active:scale-95">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+          <span>تأكيد وإرسال عبر الواتساب للاستقبال</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Printable Digital Voucher Modal -->
+  <div id="voucherModal" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-brand-dark/95 backdrop-blur-lg">
+    <div class="glass-panel rounded-3xl p-5 sm:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto border border-brand-gold/50 shadow-2xl relative text-right">
+      
+      <button type="button" onclick="closeVoucherModal()" class="no-print absolute top-4 left-4 text-gray-400 hover:text-white p-2 rounded-xl bg-brand-darkCard border border-brand-purple/30 hover:border-brand-gold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="text-center pb-4 border-b border-brand-purple/20 mb-4">
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-brand-gold p-1 bg-brand-dark mx-auto mb-2 shadow-lg shadow-brand-gold/20">
+          <img src="assets/img/logo.jpg" onerror="this.src='https://i.ibb.co/3s6H8Xj/top-academy-logo.jpg'" alt="Logo" class="w-full h-full object-cover rounded-[10px]">
+        </div>
+        <h3 class="text-lg sm:text-2xl font-black text-white">وصل حجز ملعب إلكتروني</h3>
+        <p class="text-[11px] sm:text-xs text-brand-purpleLight font-semibold">أكاديمية ومدينة توب الرياضية - دمشق</p>
+        <div class="inline-block mt-2 px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold font-latin font-bold text-xs border border-brand-gold/30">
+          VOUCHER ID: <span id="vouchRef">TOP-000000</span>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs sm:text-sm mb-4">
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">الاسم:</span>
+          <span id="vouchClient" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">رقم الهاتف:</span>
+          <span id="vouchPhone" class="font-bold font-latin text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">الملعب المحجوز:</span>
+          <span id="vouchCourt" class="font-bold text-brand-gold">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">التاريخ:</span>
+          <span id="vouchDate" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">التوقيت الساعي:</span>
+          <span id="vouchHours" class="font-bold font-latin text-brand-gold">-</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-brand-purple/10">
+          <span class="text-gray-400">طريقة الدفع:</span>
+          <span id="vouchMethod" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between pt-2 font-bold text-base sm:text-lg">
+          <span class="text-gray-200">المبلغ الإجمالي:</span>
+          <span id="vouchTotal" class="text-brand-gold font-latin font-black">0 ل.س</span>
+        </div>
+      </div>
+
+      <!-- Barcode simulation -->
+      <div class="p-2.5 bg-white rounded-xl text-center mb-4">
+        <div class="h-8 w-full flex items-center justify-center gap-1 overflow-hidden">
+          <div class="bg-black w-1 h-full"></div>
+          <div class="bg-black w-2 h-full"></div>
+          <div class="bg-black w-0.5 h-full"></div>
+          <div class="bg-black w-3 h-full"></div>
+          <div class="bg-black w-1 h-full"></div>
+          <div class="bg-black w-2 h-full"></div>
+          <div class="bg-black w-0.5 h-full"></div>
+          <div class="bg-black w-2 h-full"></div>
+          <div class="bg-black w-1 h-full"></div>
+          <div class="bg-black w-3 h-full"></div>
+          <div class="bg-black w-1 h-full"></div>
+          <div class="bg-black w-0.5 h-full"></div>
+          <div class="bg-black w-2 h-full"></div>
+          <div class="bg-black w-1 h-full"></div>
+        </div>
+        <span class="text-[9px] text-gray-800 font-latin font-bold tracking-widest mt-1 block">OFFICIAL VERIFIED VOUCHER</span>
+      </div>
+
+      <div class="no-print flex gap-2">
+        <button type="button" onclick="printVoucher()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-purple hover:bg-brand-purpleLight text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>طباعة الوصل</span>
+        </button>
+        <button type="button" onclick="closeVoucherModal()" class="py-2.5 px-4 rounded-xl bg-brand-darkCard hover:bg-gray-800 text-gray-300 font-bold text-xs border border-brand-purple/30 transition-colors">
+          إغلاق
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Copy Success Toast Notification -->
+  <div id="copyToast" class="fixed bottom-6 right-6 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 bg-brand-gold text-brand-dark text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span>تم نسخ الرقم بنجاح!</span>
+  </div>
+
+  <!-- Floating Sticky WhatsApp Action Button with Motion Expansion -->
+  <a id="floatingWhatsAppBtn" href="#booking" target="_blank" class="fixed bottom-6 left-4 sm:bottom-8 sm:left-8 z-40 p-3 sm:p-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl shadow-emerald-500/40 hover:scale-105 transition-all flex items-center gap-2 group">
+    <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 text-xs sm:text-sm font-bold">تواصل معنا</span>
+  </a>
+
+  <!-- AOS (Animate On Scroll) Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Real-Time Booking Application Engine -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+

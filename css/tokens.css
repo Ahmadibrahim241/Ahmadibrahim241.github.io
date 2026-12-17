@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Design Tokens — Figma Community Portfolio (Purple Obsidian Edition)
+   Grounded in Figma file lO12qjy7oTgQayzYmgTSOX with user-pinned purple accent.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg: #121212;
+  --bg-deep: #0B0B0D;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --surface-solid: #1B1B1E;
+  --surface-panel: #18181C;
+  --surface-elevated: #222228;
+
+  /* Ink */
+  --ink: #FEFEFE;
+  --ink-light: #DFDFDF;
+  --ink-muted: #959595;
+  --ink-secondary: #707070;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-muted: #959595;
+
+  /* Purple Accent System (User-pinned from mockup) */
+  --accent: #8B2CF5;
+  --accent-bright: #A855F7;
+  --accent-soft: #C084FC;
+  --accent-deep: #6D28D9;
+  --accent-dark: #5A189A;
+  --accent-dim: rgba(139, 44, 245, 0.14);
+  --accent-border: rgba(168, 85, 247, 0.42);
+  --accent-glow: rgba(139, 44, 245, 0.28);
+
+  --grad-btn: linear-gradient(104deg, #A855F7 0%, #8B2CF5 52%, #6D28D9 100%);
+  --grad-btn-hover: linear-gradient(104deg, #C084FC 0%, #9D4EDD 52%, #7C3AED 100%);
+  --grad-text: linear-gradient(93deg, #7C3AED 0%, #A855F7 45%, #C084FC 100%);
+  --grad-logo: linear-gradient(90deg, #A855F7 0%, #8B2CF5 55%, #6D28D9 100%);
+
+  /* Semantic (Architecture simulators & status) */
+  --ok: #34D399;
+  --ok-dim: rgba(52, 211, 153, 0.12);
+  --danger: #F87171;
+  --danger-dim: rgba(248, 113, 113, 0.14);
+  --warn: #FBBF24;
+  --warn-dim: rgba(251, 191, 36, 0.14);
+
+  /* Typography */
+  --font-logo: 'K2D', 'Lato', sans-serif;
+  --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Lato', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale (Phone 320px -> PC 1920px) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.125rem, 1.3vw, 1.25rem);
+  --text-section: clamp(1.85rem, 2.8vw, 2.5rem);
+  --text-sub: clamp(0.98rem, 1.25vw, 1.2rem);
+  --text-hero: clamp(2.35rem, 4.9vw, 4.375rem);
+
+  /* Layout */
+  --max-w: 1280px;
+  --gutter: clamp(1.15rem, 4.5vw, 5rem);
+  --header-h: 82px;
+
+  /* Radii (from Figma) */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-card: 24px;
+  --r-proj: 16px;
+  --r-pill: 999px;
+
+  /* Depth */
+  --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+  --shadow-purple: 0 12px 32px -10px rgba(139, 44, 245, 0.45);
+  --shadow-drawer: -28px 0 72px rgba(0, 0, 0, 0.85);
+
+  /* Motion — Emil Kowalski & Choreograph Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-med: 260ms;
+  --dur-slow: 640ms;
+}
+
+html[dir="rtl"] {
+  --font-sans: var(--font-ar);
+}
+
+/* ==========================================================================
+   Reset & Themed Browser Surfaces
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  caret-color: var(--accent-bright);
+  position: relative;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #FEFEFE;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: #2C2935;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--bg-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 1rem;
+  z-index: 1000;
+  background: var(--accent);
+  color: #FEFEFE;
+  font-weight: 700;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--r-sm);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Top Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 120;
+  background: var(--grad-btn);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+html[dir="rtl"] .scroll-progress {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

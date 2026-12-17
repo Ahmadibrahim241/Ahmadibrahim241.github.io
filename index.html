@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Ibrahim — Software Engineer &amp; UI/UX Designer</title>
+  <meta name="description" content="Ahmad Ibrahim — Software Engineer and UI/UX Product Designer building multi-tenant Django platforms, atomic operational ERPs, and responsive web applications." />
+  <meta name="theme-color" content="#121212" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmad Ibrahim — Software Engineer &amp; UI/UX Designer" />
+  <meta property="og:description" content="Multi-tenant Django architectures, atomic financial ERPs, hardware bridge APIs, and Figma design systems." />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Figma Fonts: K2D + Lato + IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=K2D:wght@700&family=Lato:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <!-- Shared SVG Gradient for Circular Skill Progress Rings -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="purpleRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C084FC" />
+        <stop offset="50%" stop-color="#8B2CF5" />
+        <stop offset="100%" stop-color="#6D28D9" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Ambient Purple Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <!-- Header -->
+  <header id="site-header" class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand-logo" data-i18n="logoText">AHMAD.I</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home" class="is-active" data-i18n="navHome">Home</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#about" data-i18n="navAbout">About me</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#contact" data-i18n="navContact">Contact me</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" data-i18n="langSwitch" aria-label="Switch language">عربي</button>
+        <a href="#contact" class="btn btn-primary header-hire" data-i18n="hireMe">Hire Me</a>
+        <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Slide-Out Menu -->
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop"></div>
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#home" class="is-active" data-i18n="navHome">Home</a>
+    <a href="#services" data-i18n="navServices">Services</a>
+    <a href="#about" data-i18n="navAbout">About me</a>
+    <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+    <a href="#contact" data-i18n="navContact">Contact me</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top:0.75rem;" data-i18n="hireMe">Hire Me</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <p class="hero-greeting hero-enter d-1" data-i18n="heroGreeting">Hi I am</p>
+          <p class="hero-name hero-enter d-1" data-i18n="heroName">Ahmad Ibrahim</p>
+          <h1 class="hero-role hero-enter d-2" data-i18n="heroRole">Software Engineer</h1>
+          <div id="hero-disciplines" class="hero-disciplines hero-enter d-2" aria-label="Engineering disciplines"></div>
+          <p class="hero-role-sub hero-enter d-3" data-i18n="heroRoleSub">
+            End-to-end Software Engineer spanning product design, application engineering, agentic workflows, QA testing, application security, and DevOps.
+          </p>
+
+          <div class="social-row hero-enter d-3">
+            <a data-wa-link href="https://wa.me/963980167410?s=t" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+            <a data-ig-link href="https://www.instagram.com/ahmad.i.ibrahim?bqrl=MXhmemJjNGJkaHRkcA==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a data-gh-link href="https://github.com/Ahmadibrahim241" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a data-li-link href="#" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a data-email-link href="mailto:Ahmad.ib2000@gmail.com" class="social-circle" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-cta-row hero-enter d-4">
+            <a href="#contact" class="btn btn-primary" data-i18n="hireMe">Hire Me</a>
+            <a data-cv-link href="./assets/Ahmad_Ibrahim_CV.pdf?v=2026-3" download class="btn btn-outline" data-i18n="downloadCv">Download CV</a>
+          </div>
+
+          <div class="hero-stats hero-enter d-5">
+            <div class="stat-item">
+              <span class="stat-value" data-i18n="stat1Val">4+</span>
+              <span class="stat-label" data-i18n="stat1Lbl">Years Building</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-i18n="stat2Val">80+</span>
+              <span class="stat-label" data-i18n="stat2Lbl">Models Shipped</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-i18n="stat3Val">3</span>
+              <span class="stat-label" data-i18n="stat3Lbl">Flagship Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Studio Stage (Drop your portrait in js/config.js or keep interactive UI orb) -->
+        <div class="hero-visual hero-enter d-6">
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
+          <div id="hero-circle" class="hero-circle-frame">
+            <img id="hero-portrait-img" class="hero-portrait-img" alt="Ahmad Ibrahim" hidden />
+            <div id="hero-orb-showcase" class="hero-orb-showcase">
+              <div class="orb-monogram" aria-hidden="true">AI</div>
+              <div class="orb-window">
+                <div class="orb-window-bar">
+                  <div class="orb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span id="orb-window-url">alpha.rwdm.app [NDA]</span>
+                </div>
+                <img id="orb-window-img" src="./assets/shots/rwdm-redacted.png" alt="Flagship project preview" class="orb-window-img" />
+              </div>
+              <div id="orb-switcher" class="orb-switcher" aria-label="Switch project preview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Services Section -->
+    <section id="services" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="servicesTitle">Services</h2>
+          <p class="section-sub" data-i18n="servicesSub"></p>
+        </div>
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. About Me Section -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+          <p class="section-sub" data-i18n="aboutSub"></p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-arch-wrap reveal">
+            <div class="about-arch">
+              <img id="about-portrait-img" class="about-arch-portrait" alt="Ahmad Ibrahim" hidden />
+              <div id="about-arch-fallback" class="arch-stack">
+                <div class="arch-badge" aria-hidden="true">A<span>I</span></div>
+                <div class="arch-stack-card">
+                  <img src="./assets/shots/prowash-dashboard.png" alt="ProWash ERP preview" loading="lazy" />
+                  <div class="arch-stack-meta"><strong>ProWash ERP</strong><span>9 Apps · 29 Tests</span></div>
+                </div>
+                <div class="arch-stack-card">
+                  <img src="./assets/shots/top-academy-booking.png" alt="Top Academy visitor booking preview" loading="lazy" />
+                  <div class="arch-stack-meta"><strong>Top Academy</strong><span>Cloudflare Edge · RTL</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-bio reveal" style="--r-delay: 90ms;">
+            <p class="about-text" data-i18n="aboutP1"></p>
+            <p class="about-text" data-i18n="aboutP2"></p>
+            <div id="about-highlights" class="about-highlights"></div>
+            <a data-cv-link href="./assets/Ahmad_Ibrahim_CV.pdf?v=2026-3" download class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="downloadCv">Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5 Animated Circular Skill Progress Rings -->
+        <div id="skills-rings-row" class="skills-rings-row"></div>
+      </div>
+    </section>
+
+    <!-- 4. Portfolio Section -->
+    <section id="portfolio" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="portfolioTitle">Portfolio</h2>
+          <p class="section-sub" data-i18n="portfolioSub"></p>
+        </div>
+        <div id="filter-bar" class="filter-bar reveal" role="tablist" aria-label="Filter projects"></div>
+        <div id="portfolio-grid" class="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Me Section -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="contactTitle">Contact me</h2>
+          <p class="section-sub" data-i18n="contactSub"></p>
+        </div>
+
+        <form id="contact-form" class="contact-form reveal">
+          <div class="form-grid">
+            <div class="form-col-stack">
+              <input type="text" name="name" class="field-input" data-ph="phName" placeholder="Name" required />
+              <input type="tel" name="phone" class="field-input" data-ph="phPhone" placeholder="Phone Number (Optional)" />
+              <input type="text" name="timeline" class="field-input" data-ph="phTimeline" placeholder="Timeline" />
+            </div>
+            <div class="form-col-stack">
+              <input type="email" name="email" class="field-input" data-ph="phEmail" placeholder="Email" required />
+              <select id="field-service" name="service" class="field-select" aria-label="Service of Interest"></select>
+              <textarea name="details" class="field-textarea" data-ph="phDetails" placeholder="Project Details..." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-outline" style="min-width:140px;" data-i18n="btnSend">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#home" class="brand-logo" data-i18n="logoText">AHMAD.I</a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#about" data-i18n="navAbout">About me</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#contact" data-i18n="navContact">Contact me</a>
+      </nav>
+
+      <div class="social-row" style="margin-top:0;">
+        <a data-wa-link href="https://wa.me/963980167410?s=t" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a data-ig-link href="https://www.instagram.com/ahmad.i.ibrahim?bqrl=MXhmemJjNGJkaHRkcA==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a data-gh-link href="https://github.com/Ahmadibrahim241" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a data-li-link href="#" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a data-email-link href="mailto:Ahmad.ib2000@gmail.com" class="social-circle" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-contacts">
+        <a data-email-link href="mailto:Ahmad.ib2000@gmail.com" class="footer-contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Ahmad.ib2000@gmail.com</span>
+        </a>
+        <a data-wa-link href="https://wa.me/963980167410?s=t" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span dir="ltr">WhatsApp</span>
+        </a>
+        <span class="footer-contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="footerLocation">Latakia, Syria · Remote Ready</span>
+        </span>
+      </div>
+
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-copy" data-i18n="footerCopy">Designed &amp; engineered by Ahmad Ibrahim · IP-protected &amp; zero-tracking portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Case-Study / Architecture Notes Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawer-title" class="drawer-title">Project Details</h3>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightbox-title">Preview</span>
+        <button type="button" id="lightbox-close" class="drawer-close" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
